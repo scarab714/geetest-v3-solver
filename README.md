@@ -49,6 +49,18 @@ Exit code: `0` = solved, `1` = failed after `--tries` attempts.
 - A Chromium-based browser running with remote debugging enabled (e.g. `chrome --remote-debugging-port=9222`). The solver connects to it with Playwright's `connect_over_cdp` — **no browser download**.
 - Python packages: `playwright`, `numpy`, `opencv-python`.
 
+## Using it with Hermes (agent option)
+
+The solver is designed to be driven by an agent. This repo bundles a **Hermes skill** — [`hermes/SKILL.md`](hermes/SKILL.md) — that teaches a [Hermes](https://hermes-agent.nousresearch.com/docs) agent (or any CDP-capable agent) to solve the widget end-to-end: attach to your Chrome over CDP, run the solver against the target page, retry, and verify the result before reporting it.
+
+To use it with Hermes:
+
+1. Create a skill folder (e.g. `~/.hermes/skills/geetest-v3-solver/`) containing `SKILL.md` (from `hermes/`) and `geetest_v3_solver.py` (from the repo root) — the skill references the script by name.
+2. Make sure Chrome is running with `--remote-debugging-port=9222` and the Python deps above are installed.
+3. Ask the agent to *"solve the GeeTest v3 on `<page>`"* — it invokes the solver, retries within `--tries`, and reports success only after verification.
+
+The skill carries the full recipe (human-profile radar click, biomechanical drag, closed loop), the pitfalls, and the verification/ethics gate, so the agent doesn't have to rediscover them. The standalone CLI above works without Hermes — the skill is optional convenience, not a requirement.
+
 ## Scope & ethics
 
 Built and validated against the vendor's own public demo page, which exists precisely for integration testing. Use it only on pages you own or are explicitly authorized to test (security research, QA, automation of your own flows). Do not point it at sites without permission.
