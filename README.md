@@ -2,7 +2,7 @@
 
 Autonomous solver for the **GeeTest v3 slide captcha** (radar → slide escalation), driving a real browser over CDP. Free, no external solving API, no ML service — pure in-browser computer vision + biomechanical input synthesis.
 
-Validated on the official demo page ([solvecaptcha.com/demo/geetest](https://solvecaptcha.com/demo/geetest)): **7/9 first-pass attempts (78%)**, GeeTest risk scores 3–6 (trajectory judged human), **~99% within 3 attempts** with retry.
+Validated on the official demo page ([solvecaptcha.com/demo/geetest](https://solvecaptcha.com/demo/geetest)): **~70–78% first-pass** success (repeated measurements: 7/9 then 7/10, GeeTest risk scores 4–7 — stable range), **~97–99% within 3 attempts** with retry. Report the two rates separately — the impression of a "flawless" solver comes from the with-retry rate, not the first-pass rate.
 
 ## How it works
 
