@@ -15,9 +15,10 @@ Per-attempt pipeline (fresh session: GeeTest cookies cleared + reload):
   6. verdict: ajax.php validate response ("success":1 + score) and/or --success-js
      and/or widget state (113/fail = this attempt failed)
 
-Validated on the night of 13->14/12/2026 against solvecaptcha.com/demo/geetest:
-7/9 attempts (78%), GeeTest scores 3-6 (trajectory judged human), ~99% over
-3 attempts with retry.
+Validated on repeated test chains (13->14/12/2026) against
+solvecaptcha.com/demo/geetest: ~70-78% first-pass (7/9 then 7/10, scores
+4-7), ~97-99% within 3 attempts with retry. Report the two rates
+separately - a recent "perfect" run is the with-retry rate, not first-pass.
 
 Usage:
   python3 geetest_v3_solver.py --url <page-with-geetest-v3-slide-widget> [options]
